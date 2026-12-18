@@ -1,0 +1,29 @@
+# 아이 사진과 데이터 (AI-Hub 정책: 올리지 않음)
+photos/
+manifest/*.csv
+!manifest/example_header.csv
+labels/*
+!labels/FROZEN.json
+out/
+generated*/
+upload/
+notion_figs*/
+image_prompts_*.json
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.zip
+*.log
+*.jsonl
+
+# 모델·키
+models/
+hf_cache/
+.env
+*.key
+
+# 파이썬
+__pycache__/
+.venv/
+.ipynb_checkpoints/

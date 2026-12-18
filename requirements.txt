@@ -1,0 +1,7 @@
+# PC (채점·설명문·그림 생성)
+pillow
+openai
+mediapipe          # measure_faces.py 만
+# RunPod GPU (run_vlm.py, run_vlm_scores.py)
+torch==2.8.0
+transformers==5.24.1
