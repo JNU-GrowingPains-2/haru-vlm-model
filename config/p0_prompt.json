@@ -1,0 +1,16 @@
+{
+  "note": "1차 실험 VLM 프롬프트 (P0). 원래 run_config.json에서 prompt·keys만 옮김",
+  "prompt": "Analyze this child's photo and extract ONLY visual appearance labels in valid JSON format.\nDo NOT include mood or facial expression unless it is part of the requested keys below.\nUse these exact 10 keys and write concise, clear descriptions in English:\n{\n  \"age_group\": \"\",\n  \"gender\": \"\",\n  \"face_shape\": \"\",\n  \"hair\": \"\",\n  \"eyebrows\": \"\",\n  \"eyes\": \"\",\n  \"nose\": \"\",\n  \"mouth\": \"\",\n  \"cheeks\": \"\",\n  \"distinctive_features\": \"\"\n}\nIn \"distinctive_features\", include glasses, hairpins, hats, dimples, moles, or freckles if visible; otherwise write \"none\".\nReturn ONLY the JSON object without extra markdown or explanation.",
+  "keys": [
+    "age_group",
+    "gender",
+    "face_shape",
+    "hair",
+    "eyebrows",
+    "eyes",
+    "nose",
+    "mouth",
+    "cheeks",
+    "distinctive_features"
+  ]
+}

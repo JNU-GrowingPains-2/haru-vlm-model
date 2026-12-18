@@ -1,0 +1,39 @@
+{
+  "frozen_at": "2026-11-26T16:27:23",
+  "prompt": "P2",
+  "prompt_sha256": "a4ce4034bcc2de3e714dcd38ae485c83a9fe77045df1461e3709ebe6f83d8b67",
+  "codebook_sha256": "a7b94be8508e5f1e800b730e5e8c3681227ae1a2e0093bb7a71c52d29af7a321",
+  "labels": [
+    "face_shape",
+    "cheeks",
+    "eye_size",
+    "eyelid",
+    "eyebrow_thickness",
+    "nose_width",
+    "lip_thickness",
+    "skin_mark",
+    "hair_color",
+    "hair_length",
+    "bangs",
+    "hair_tied",
+    "glasses",
+    "headwear",
+    "hair_accessory"
+  ],
+  "primary": [
+    "hair_length",
+    "bangs",
+    "hair_tied",
+    "skin_mark",
+    "glasses",
+    "headwear",
+    "hair_accessory"
+  ],
+  "rule": "F1 차이 0.073 ≥ 0.02 → F1이 높은 쪽",
+  "mean_primary_f1": {
+    "P1": 0.5849598963280215,
+    "P2": 0.6583731957153295,
+    "P3": 0.6652459854497634
+  },
+  "note": "InternVL P1의 배열 답 43건을 인정하면 P1 0.705로 뒤집힘. 계획대로 형식 실패로 처리하고 P2 고정. P3 자유 설명은 쓰지 않음."
+}

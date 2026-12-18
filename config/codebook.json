@@ -1,0 +1,27 @@
+{
+  "version": "0.1-candidates",
+  "note": "후보 15개. 개발 80장 라벨링 후 R1~R4로 거른다. 출처의 CelebA는 속성 이름을 참고했다는 뜻이고 선택지와 기준은 우리가 정했다.",
+  "unknown_rule": "가려졌거나, 흐리거나, 각도 때문에 판단할 수 없으면 unknown. 짐작하지 않는다.",
+  "labels": [
+    {"key": "face_shape", "ko": "얼굴형", "group": "stable", "source": "CelebA Oval_Face 참고", "options": [["round", "둥근형"], ["oval", "갸름한형"], ["square", "각진형"]], "criterion": "둥근형: 길이와 폭이 비슷하고 턱이 둥글다. 갸름한형: 길이가 폭보다 뚜렷이 길다. 각진형: 턱 모서리가 보인다.", "unknown_when": "옆모습이거나 턱선이 가려짐"},
+    {"key": "cheeks", "ko": "볼살", "group": "stable", "source": "CelebA Chubby 참고", "options": [["full", "통통"], ["not_full", "통통하지 않음"]], "criterion": "통통: 볼이 얼굴 옆선 밖으로 둥글게 나온다. 웃어서 올라온 것은 치지 않는다.", "unknown_when": "볼이 가려짐"},
+    {"key": "eye_size", "ko": "눈 크기", "group": "stable", "source": "CelebA Narrow_Eyes 참고", "options": [["small", "작음"], ["medium", "보통"], ["large", "큼"]], "criterion": "뜬 눈의 세로 높이를 가로 길이와 비교. 작음: 1/4 이하, 보통: 1/4~1/2, 큼: 1/2 이상으로 보인다.", "unknown_when": "감았거나, 활짝 웃어 가늘어졌거나, 흐림"},
+    {"key": "eyelid", "ko": "쌍꺼풀", "group": "stable", "source": "추가 (한국 아이 얼굴에서 구분되는 특징)", "options": [["double", "있음"], ["single", "없음"]], "criterion": "한쪽이라도 접힌 선이 보이면 있음. 두 눈 모두 선이 없다고 볼 수 있으면 없음.", "unknown_when": "눈가가 흐려 선을 볼 수 없음"},
+    {"key": "eyebrow_thickness", "ko": "눈썹 굵기", "group": "stable", "source": "CelebA Bushy_Eyebrows 참고", "options": [["thin", "가늚"], ["medium", "보통"], ["thick", "굵음"]], "criterion": "가장 굵은 곳을 뜬 눈의 세로 높이와 비교. 가늚: 절반 미만, 보통: 절반~같음, 굵음: 더 두꺼움.", "unknown_when": "앞머리·모자에 가려지거나 눈을 감음"},
+    {"key": "nose_width", "ko": "코 너비", "group": "stable", "source": "CelebA Big_Nose 참고", "options": [["narrow", "좁음"], ["medium", "보통"], ["wide", "넓음"]], "criterion": "콧방울 폭을 두 눈 안쪽 끝 사이 거리와 비교. 좁음: 더 좁음, 보통: 거의 같음, 넓음: 더 넓음.", "unknown_when": "옆모습이거나 코가 가려짐"},
+    {"key": "lip_thickness", "ko": "입술 두께", "group": "stable", "source": "CelebA Big_Lips 참고", "options": [["thin", "얇음"], ["medium", "보통"], ["full", "도톰"]], "criterion": "위아래 입술 두께의 합을 입 너비와 비교. 얇음: 1/4 미만, 보통: 1/4~2/5, 도톰: 2/5 초과로 보인다.", "unknown_when": "입을 크게 벌리거나 가려짐"},
+    {"key": "skin_mark", "ko": "점·주근깨", "group": "rare", "source": "추가 (지난 실험의 distinctive_features에서 분리)", "options": [["none", "없음"], ["present", "있음"]], "criterion": "사진 얼룩이 아니라 피부에 있는 점, 주근깨, 흉터가 확실히 보이면 있음.", "unknown_when": "흐려서 피부를 볼 수 없음"},
+    {"key": "hair_color", "ko": "머리 색", "group": "hair", "source": "CelebA Black_Hair, Brown_Hair 참고", "options": [["black", "검정"], ["dark_brown", "짙은 갈색"], ["light", "밝은 갈색·기타"]], "criterion": "빛이 덜 비친 곳을 기준으로 본다.", "unknown_when": "머리가 가려지거나 사진 색이 심하게 바램"},
+    {"key": "hair_length", "ko": "머리 길이", "group": "hair", "source": "추가", "options": [["short", "짧음"], ["medium", "단발"], ["long", "긴 머리"]], "criterion": "짧음: 귀 아래로 내려오지 않음. 단발: 귀 아래~어깨. 긴 머리: 어깨 아래. 묶었으면 묶은 머리가 보이는 길이로 판단.", "unknown_when": "모자나 사진 경계 때문에 끝이 안 보임, 묶어서 길이를 알 수 없음"},
+    {"key": "bangs", "ko": "앞머리", "group": "hair", "source": "CelebA Bangs 참고", "options": [["none", "없음"], ["partial", "일부"], ["full", "이마를 덮음"]], "criterion": "없음: 이마가 드러남. 일부: 이마 일부만 가림. 덮음: 이마 폭 대부분을 가림.", "unknown_when": "모자 등에 이마가 가려짐"},
+    {"key": "hair_tied", "ko": "머리 묶음", "group": "hair", "source": "추가", "options": [["loose", "안 묶음"], ["tied", "묶음·땋음"]], "criterion": "고무줄로 묶거나 땋은 것이 보이면 묶음. 짧은 머리는 안 묶음.", "unknown_when": "뒷머리가 안 보여 알 수 없음"},
+    {"key": "glasses", "ko": "안경", "group": "accessory", "source": "CelebA Eyeglasses 참고", "options": [["none", "없음"], ["present", "있음"]], "criterion": "얼굴에 쓴 안경(선글라스 포함).", "unknown_when": "눈가가 가려짐"},
+    {"key": "headwear", "ko": "모자류", "group": "accessory", "source": "CelebA Wearing_Hat 참고", "options": [["none", "없음"], ["brimmed", "챙 있는 모자"], ["brimless", "챙 없는 모자"], ["other", "기타 (학사모·왕관·두건)"]], "criterion": "머리에 쓴 것. 머리띠·핀은 다음 항목. 브랜드와 글자는 적지 않는다.", "unknown_when": "머리 위쪽이 사진 밖"},
+    {"key": "hair_accessory", "ko": "머리 장식", "group": "accessory", "source": "지난 실험의 hairpins에서 분리", "options": [["none", "없음"], ["present", "있음"]], "criterion": "핀, 리본, 머리띠, 장식 있는 머리끈.", "unknown_when": "머리가 가려짐"}
+  ],
+  "photo_state": [
+    {"key": "angle", "ko": "얼굴 각도", "options": [["front", "정면"], ["three_quarter", "반측면"], ["profile", "측면"]], "criterion": "정면: 두 눈·두 볼이 비슷하게 보임. 반측면: 한쪽 볼이 뚜렷이 작음. 측면: 눈이 하나만 보임."},
+    {"key": "occlusion", "ko": "얼굴·머리 가림", "options": [["no", "없음"], ["yes", "있음"]], "criterion": "모자, 손, 물건 등이 얼굴이나 머리를 가림. 안경은 제외."},
+    {"key": "usable", "ko": "사용 가능", "options": [["yes", "가능"], ["no", "얼굴이 전혀 안 보임"]], "criterion": "흐려도 얼굴이 보이면 가능."}
+  ]
+}

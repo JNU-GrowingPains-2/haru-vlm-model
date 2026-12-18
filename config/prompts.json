@@ -1,0 +1,336 @@
+{
+  "codebook_sha256": "a7b94be8508e5f1e800b730e5e8c3681227ae1a2e0093bb7a71c52d29af7a321",
+  "prompts": {
+    "P0": {
+      "text": "Analyze this child's photo and extract ONLY visual appearance labels in valid JSON format.\nDo NOT include mood or facial expression unless it is part of the requested keys below.\nUse these exact 10 keys and write concise, clear descriptions in English:\n{\n  \"age_group\": \"\",\n  \"gender\": \"\",\n  \"face_shape\": \"\",\n  \"hair\": \"\",\n  \"eyebrows\": \"\",\n  \"eyes\": \"\",\n  \"nose\": \"\",\n  \"mouth\": \"\",\n  \"cheeks\": \"\",\n  \"distinctive_features\": \"\"\n}\nIn \"distinctive_features\", include glasses, hairpins, hats, dimples, moles, or freckles if visible; otherwise write \"none\".\nReturn ONLY the JSON object without extra markdown or explanation.",
+      "keys": [
+        "age_group",
+        "gender",
+        "face_shape",
+        "hair",
+        "eyebrows",
+        "eyes",
+        "nose",
+        "mouth",
+        "cheeks",
+        "distinctive_features"
+      ],
+      "allowed": null,
+      "max_new_tokens": 400,
+      "sha256": "261ef58f716232eecb5bfd09081084954e4fe4ee6cf627c5dd584b8532f6cab3"
+    },
+    "P1": {
+      "text": "Look at this photo of a child and fill in visual appearance labels for drawing a storybook character.\nFor each key, choose exactly one value from the allowed values. Follow the criterion given for each key.\n\n- \"face_shape\" (face shape): one of [\"round\", \"oval\", \"square\"]. round: length and width look similar and the chin is rounded; oval: clearly longer than wide; square: the jaw corners are visible.\n- \"cheeks\" (cheeks): one of [\"full\", \"not_full\"]. full: the cheeks bulge out past the outline of the face (do not count cheeks raised by smiling); not_full: otherwise.\n- \"eye_size\" (eye size): one of [\"small\", \"medium\", \"large\"]. compare the height of the open eye with its width. small: 1/4 or less; medium: 1/4 to 1/2; large: 1/2 or more.\n- \"eyelid\" (double eyelid): one of [\"double\", \"single\"]. double: a crease line is visible on at least one upper eyelid; single: no crease on either eye.\n- \"eyebrow_thickness\" (eyebrow thickness): one of [\"thin\", \"medium\", \"thick\"]. compare the thickest part of the eyebrow with the height of the open eye. thin: less than half; medium: half to equal; thick: thicker than that.\n- \"nose_width\" (nose width): one of [\"narrow\", \"medium\", \"wide\"]. compare the width of the nostrils with the distance between the inner corners of the eyes. narrow: smaller; medium: about the same; wide: larger.\n- \"lip_thickness\" (lip thickness): one of [\"thin\", \"medium\", \"full\"]. compare the combined height of both lips with the width of the mouth. thin: under 1/4; medium: 1/4 to 2/5; full: over 2/5.\n- \"skin_mark\" (moles or freckles): one of [\"none\", \"present\"]. present: a mole, freckles or a scar is clearly visible on the skin (not a stain on the photo); none: otherwise.\n- \"hair_color\" (hair color): one of [\"black\", \"dark_brown\", \"light\"]. judge from the parts not hit by bright light. black / dark_brown / light (light brown or any other color).\n- \"hair_length\" (hair length): one of [\"short\", \"medium\", \"long\"]. short: does not go below the ears; medium: below the ears down to the shoulders; long: below the shoulders. If tied, judge by the visible length.\n- \"bangs\" (bangs): one of [\"none\", \"partial\", \"full\"]. none: forehead uncovered; partial: covers part of the forehead; full: covers most of the forehead width.\n- \"hair_tied\" (tied hair): one of [\"loose\", \"tied\"]. tied: hair tied with an elastic or braided is visible; loose: otherwise, including short hair.\n- \"glasses\" (glasses): one of [\"none\", \"present\"]. present: wearing glasses or sunglasses on the face; none: otherwise.\n- \"headwear\" (headwear): one of [\"none\", \"brimmed\", \"brimless\", \"other\"]. brimmed: a hat with a brim; brimless: a hat without a brim; other: graduation cap, crown, headscarf, etc. Headbands and pins belong to hair_accessory. Never write brand names or text.\n- \"hair_accessory\" (hair accessory): one of [\"none\", \"present\"]. present: a hair pin, ribbon, headband or decorated hair tie; none: otherwise.\n\nReturn ONLY one JSON object with exactly these keys, in this order: face_shape, cheeks, eye_size, eyelid, eyebrow_thickness, nose_width, lip_thickness, skin_mark, hair_color, hair_length, bangs, hair_tied, glasses, headwear, hair_accessory. No markdown, no explanation.",
+      "keys": [
+        "face_shape",
+        "cheeks",
+        "eye_size",
+        "eyelid",
+        "eyebrow_thickness",
+        "nose_width",
+        "lip_thickness",
+        "skin_mark",
+        "hair_color",
+        "hair_length",
+        "bangs",
+        "hair_tied",
+        "glasses",
+        "headwear",
+        "hair_accessory"
+      ],
+      "allowed": {
+        "face_shape": [
+          "round",
+          "oval",
+          "square"
+        ],
+        "cheeks": [
+          "full",
+          "not_full"
+        ],
+        "eye_size": [
+          "small",
+          "medium",
+          "large"
+        ],
+        "eyelid": [
+          "double",
+          "single"
+        ],
+        "eyebrow_thickness": [
+          "thin",
+          "medium",
+          "thick"
+        ],
+        "nose_width": [
+          "narrow",
+          "medium",
+          "wide"
+        ],
+        "lip_thickness": [
+          "thin",
+          "medium",
+          "full"
+        ],
+        "skin_mark": [
+          "none",
+          "present"
+        ],
+        "hair_color": [
+          "black",
+          "dark_brown",
+          "light"
+        ],
+        "hair_length": [
+          "short",
+          "medium",
+          "long"
+        ],
+        "bangs": [
+          "none",
+          "partial",
+          "full"
+        ],
+        "hair_tied": [
+          "loose",
+          "tied"
+        ],
+        "glasses": [
+          "none",
+          "present"
+        ],
+        "headwear": [
+          "none",
+          "brimmed",
+          "brimless",
+          "other"
+        ],
+        "hair_accessory": [
+          "none",
+          "present"
+        ]
+      },
+      "max_new_tokens": 400,
+      "sha256": "947e87e9859eb5d0f82353de4a3b61ac6485364a943aa14a2668ef2543d21600"
+    },
+    "P2": {
+      "text": "Look at this photo of a child and fill in visual appearance labels for drawing a storybook character.\nFor each key, choose exactly one value from the allowed values. Follow the criterion given for each key.\nIf a feature is hidden, too blurry, or cannot be judged because of the angle, answer \"unknown\". Do not guess.\n\n- \"face_shape\" (face shape): one of [\"round\", \"oval\", \"square\", \"unknown\"]. round: length and width look similar and the chin is rounded; oval: clearly longer than wide; square: the jaw corners are visible.\n  Answer \"unknown\" if: profile view or jawline hidden.\n- \"cheeks\" (cheeks): one of [\"full\", \"not_full\", \"unknown\"]. full: the cheeks bulge out past the outline of the face (do not count cheeks raised by smiling); not_full: otherwise.\n  Answer \"unknown\" if: cheeks hidden.\n- \"eye_size\" (eye size): one of [\"small\", \"medium\", \"large\", \"unknown\"]. compare the height of the open eye with its width. small: 1/4 or less; medium: 1/4 to 1/2; large: 1/2 or more.\n  Answer \"unknown\" if: eyes closed, narrowed by a big smile, or blurry.\n- \"eyelid\" (double eyelid): one of [\"double\", \"single\", \"unknown\"]. double: a crease line is visible on at least one upper eyelid; single: no crease on either eye.\n  Answer \"unknown\" if: eyelid area too blurry to see a crease.\n- \"eyebrow_thickness\" (eyebrow thickness): one of [\"thin\", \"medium\", \"thick\", \"unknown\"]. compare the thickest part of the eyebrow with the height of the open eye. thin: less than half; medium: half to equal; thick: thicker than that.\n  Answer \"unknown\" if: eyebrows hidden by bangs or a hat, or eyes closed.\n- \"nose_width\" (nose width): one of [\"narrow\", \"medium\", \"wide\", \"unknown\"]. compare the width of the nostrils with the distance between the inner corners of the eyes. narrow: smaller; medium: about the same; wide: larger.\n  Answer \"unknown\" if: profile view or nose hidden.\n- \"lip_thickness\" (lip thickness): one of [\"thin\", \"medium\", \"full\", \"unknown\"]. compare the combined height of both lips with the width of the mouth. thin: under 1/4; medium: 1/4 to 2/5; full: over 2/5.\n  Answer \"unknown\" if: mouth wide open or hidden.\n- \"skin_mark\" (moles or freckles): one of [\"none\", \"present\", \"unknown\"]. present: a mole, freckles or a scar is clearly visible on the skin (not a stain on the photo); none: otherwise.\n  Answer \"unknown\" if: too blurry to see the skin.\n- \"hair_color\" (hair color): one of [\"black\", \"dark_brown\", \"light\", \"unknown\"]. judge from the parts not hit by bright light. black / dark_brown / light (light brown or any other color).\n  Answer \"unknown\" if: hair hidden or photo colors badly faded.\n- \"hair_length\" (hair length): one of [\"short\", \"medium\", \"long\", \"unknown\"]. short: does not go below the ears; medium: below the ears down to the shoulders; long: below the shoulders. If tied, judge by the visible length.\n  Answer \"unknown\" if: the ends are hidden by a hat or cut off by the photo edge, or length cannot be told because it is tied.\n- \"bangs\" (bangs): one of [\"none\", \"partial\", \"full\", \"unknown\"]. none: forehead uncovered; partial: covers part of the forehead; full: covers most of the forehead width.\n  Answer \"unknown\" if: forehead hidden by a hat or something else.\n- \"hair_tied\" (tied hair): one of [\"loose\", \"tied\", \"unknown\"]. tied: hair tied with an elastic or braided is visible; loose: otherwise, including short hair.\n  Answer \"unknown\" if: the back of the hair cannot be seen.\n- \"glasses\" (glasses): one of [\"none\", \"present\", \"unknown\"]. present: wearing glasses or sunglasses on the face; none: otherwise.\n  Answer \"unknown\" if: eye area hidden.\n- \"headwear\" (headwear): one of [\"none\", \"brimmed\", \"brimless\", \"other\", \"unknown\"]. brimmed: a hat with a brim; brimless: a hat without a brim; other: graduation cap, crown, headscarf, etc. Headbands and pins belong to hair_accessory. Never write brand names or text.\n  Answer \"unknown\" if: the top of the head is outside the photo.\n- \"hair_accessory\" (hair accessory): one of [\"none\", \"present\", \"unknown\"]. present: a hair pin, ribbon, headband or decorated hair tie; none: otherwise.\n  Answer \"unknown\" if: hair hidden.\n\nReturn ONLY one JSON object with exactly these keys, in this order: face_shape, cheeks, eye_size, eyelid, eyebrow_thickness, nose_width, lip_thickness, skin_mark, hair_color, hair_length, bangs, hair_tied, glasses, headwear, hair_accessory. No markdown, no explanation.",
+      "keys": [
+        "face_shape",
+        "cheeks",
+        "eye_size",
+        "eyelid",
+        "eyebrow_thickness",
+        "nose_width",
+        "lip_thickness",
+        "skin_mark",
+        "hair_color",
+        "hair_length",
+        "bangs",
+        "hair_tied",
+        "glasses",
+        "headwear",
+        "hair_accessory"
+      ],
+      "allowed": {
+        "face_shape": [
+          "round",
+          "oval",
+          "square",
+          "unknown"
+        ],
+        "cheeks": [
+          "full",
+          "not_full",
+          "unknown"
+        ],
+        "eye_size": [
+          "small",
+          "medium",
+          "large",
+          "unknown"
+        ],
+        "eyelid": [
+          "double",
+          "single",
+          "unknown"
+        ],
+        "eyebrow_thickness": [
+          "thin",
+          "medium",
+          "thick",
+          "unknown"
+        ],
+        "nose_width": [
+          "narrow",
+          "medium",
+          "wide",
+          "unknown"
+        ],
+        "lip_thickness": [
+          "thin",
+          "medium",
+          "full",
+          "unknown"
+        ],
+        "skin_mark": [
+          "none",
+          "present",
+          "unknown"
+        ],
+        "hair_color": [
+          "black",
+          "dark_brown",
+          "light",
+          "unknown"
+        ],
+        "hair_length": [
+          "short",
+          "medium",
+          "long",
+          "unknown"
+        ],
+        "bangs": [
+          "none",
+          "partial",
+          "full",
+          "unknown"
+        ],
+        "hair_tied": [
+          "loose",
+          "tied",
+          "unknown"
+        ],
+        "glasses": [
+          "none",
+          "present",
+          "unknown"
+        ],
+        "headwear": [
+          "none",
+          "brimmed",
+          "brimless",
+          "other",
+          "unknown"
+        ],
+        "hair_accessory": [
+          "none",
+          "present",
+          "unknown"
+        ]
+      },
+      "max_new_tokens": 400,
+      "sha256": "a4ce4034bcc2de3e714dcd38ae485c83a9fe77045df1461e3709ebe6f83d8b67"
+    },
+    "P3": {
+      "text": "Look at this photo of a child and fill in visual appearance labels for drawing a storybook character.\nFor each key, choose exactly one value from the allowed values. Follow the criterion given for each key.\nIf a feature is hidden, too blurry, or cannot be judged because of the angle, answer \"unknown\". Do not guess.\n\n- \"face_shape\" (face shape): one of [\"round\", \"oval\", \"square\", \"unknown\"]. round: length and width look similar and the chin is rounded; oval: clearly longer than wide; square: the jaw corners are visible.\n  Answer \"unknown\" if: profile view or jawline hidden.\n- \"cheeks\" (cheeks): one of [\"full\", \"not_full\", \"unknown\"]. full: the cheeks bulge out past the outline of the face (do not count cheeks raised by smiling); not_full: otherwise.\n  Answer \"unknown\" if: cheeks hidden.\n- \"eye_size\" (eye size): one of [\"small\", \"medium\", \"large\", \"unknown\"]. compare the height of the open eye with its width. small: 1/4 or less; medium: 1/4 to 1/2; large: 1/2 or more.\n  Answer \"unknown\" if: eyes closed, narrowed by a big smile, or blurry.\n- \"eyelid\" (double eyelid): one of [\"double\", \"single\", \"unknown\"]. double: a crease line is visible on at least one upper eyelid; single: no crease on either eye.\n  Answer \"unknown\" if: eyelid area too blurry to see a crease.\n- \"eyebrow_thickness\" (eyebrow thickness): one of [\"thin\", \"medium\", \"thick\", \"unknown\"]. compare the thickest part of the eyebrow with the height of the open eye. thin: less than half; medium: half to equal; thick: thicker than that.\n  Answer \"unknown\" if: eyebrows hidden by bangs or a hat, or eyes closed.\n- \"nose_width\" (nose width): one of [\"narrow\", \"medium\", \"wide\", \"unknown\"]. compare the width of the nostrils with the distance between the inner corners of the eyes. narrow: smaller; medium: about the same; wide: larger.\n  Answer \"unknown\" if: profile view or nose hidden.\n- \"lip_thickness\" (lip thickness): one of [\"thin\", \"medium\", \"full\", \"unknown\"]. compare the combined height of both lips with the width of the mouth. thin: under 1/4; medium: 1/4 to 2/5; full: over 2/5.\n  Answer \"unknown\" if: mouth wide open or hidden.\n- \"skin_mark\" (moles or freckles): one of [\"none\", \"present\", \"unknown\"]. present: a mole, freckles or a scar is clearly visible on the skin (not a stain on the photo); none: otherwise.\n  Answer \"unknown\" if: too blurry to see the skin.\n- \"hair_color\" (hair color): one of [\"black\", \"dark_brown\", \"light\", \"unknown\"]. judge from the parts not hit by bright light. black / dark_brown / light (light brown or any other color).\n  Answer \"unknown\" if: hair hidden or photo colors badly faded.\n- \"hair_length\" (hair length): one of [\"short\", \"medium\", \"long\", \"unknown\"]. short: does not go below the ears; medium: below the ears down to the shoulders; long: below the shoulders. If tied, judge by the visible length.\n  Answer \"unknown\" if: the ends are hidden by a hat or cut off by the photo edge, or length cannot be told because it is tied.\n- \"bangs\" (bangs): one of [\"none\", \"partial\", \"full\", \"unknown\"]. none: forehead uncovered; partial: covers part of the forehead; full: covers most of the forehead width.\n  Answer \"unknown\" if: forehead hidden by a hat or something else.\n- \"hair_tied\" (tied hair): one of [\"loose\", \"tied\", \"unknown\"]. tied: hair tied with an elastic or braided is visible; loose: otherwise, including short hair.\n  Answer \"unknown\" if: the back of the hair cannot be seen.\n- \"glasses\" (glasses): one of [\"none\", \"present\", \"unknown\"]. present: wearing glasses or sunglasses on the face; none: otherwise.\n  Answer \"unknown\" if: eye area hidden.\n- \"headwear\" (headwear): one of [\"none\", \"brimmed\", \"brimless\", \"other\", \"unknown\"]. brimmed: a hat with a brim; brimless: a hat without a brim; other: graduation cap, crown, headscarf, etc. Headbands and pins belong to hair_accessory. Never write brand names or text.\n  Answer \"unknown\" if: the top of the head is outside the photo.\n- \"hair_accessory\" (hair accessory): one of [\"none\", \"present\", \"unknown\"]. present: a hair pin, ribbon, headband or decorated hair tie; none: otherwise.\n  Answer \"unknown\" if: hair hidden.\n\n- \"free_description\": one or two sentences in English about anything else visible on the face or hair that would help an illustrator draw a likeness. Do not mention clothing, background, expression, brand names or text.\n\nReturn ONLY one JSON object with exactly these keys, in this order: face_shape, cheeks, eye_size, eyelid, eyebrow_thickness, nose_width, lip_thickness, skin_mark, hair_color, hair_length, bangs, hair_tied, glasses, headwear, hair_accessory, free_description. No markdown, no explanation.",
+      "keys": [
+        "face_shape",
+        "cheeks",
+        "eye_size",
+        "eyelid",
+        "eyebrow_thickness",
+        "nose_width",
+        "lip_thickness",
+        "skin_mark",
+        "hair_color",
+        "hair_length",
+        "bangs",
+        "hair_tied",
+        "glasses",
+        "headwear",
+        "hair_accessory",
+        "free_description"
+      ],
+      "allowed": {
+        "face_shape": [
+          "round",
+          "oval",
+          "square",
+          "unknown"
+        ],
+        "cheeks": [
+          "full",
+          "not_full",
+          "unknown"
+        ],
+        "eye_size": [
+          "small",
+          "medium",
+          "large",
+          "unknown"
+        ],
+        "eyelid": [
+          "double",
+          "single",
+          "unknown"
+        ],
+        "eyebrow_thickness": [
+          "thin",
+          "medium",
+          "thick",
+          "unknown"
+        ],
+        "nose_width": [
+          "narrow",
+          "medium",
+          "wide",
+          "unknown"
+        ],
+        "lip_thickness": [
+          "thin",
+          "medium",
+          "full",
+          "unknown"
+        ],
+        "skin_mark": [
+          "none",
+          "present",
+          "unknown"
+        ],
+        "hair_color": [
+          "black",
+          "dark_brown",
+          "light",
+          "unknown"
+        ],
+        "hair_length": [
+          "short",
+          "medium",
+          "long",
+          "unknown"
+        ],
+        "bangs": [
+          "none",
+          "partial",
+          "full",
+          "unknown"
+        ],
+        "hair_tied": [
+          "loose",
+          "tied",
+          "unknown"
+        ],
+        "glasses": [
+          "none",
+          "present",
+          "unknown"
+        ],
+        "headwear": [
+          "none",
+          "brimmed",
+          "brimless",
+          "other",
+          "unknown"
+        ],
+        "hair_accessory": [
+          "none",
+          "present",
+          "unknown"
+        ]
+      },
+      "max_new_tokens": 600,
+      "sha256": "25aebe7410867fc0e64fd0921501cb5b7182f4b9b0d4251636243bb94d3d2146"
+    }
+  }
+}
